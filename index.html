@@ -1,0 +1,900 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iron Forge | Discipline Builds Strength</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0a0a0a;
+      color:#ffffff;
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    .container{
+      max-width:1300px;
+      margin:auto;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      padding:22px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.75);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo{
+      font-family:'Oswald',sans-serif;
+      font-size:2rem;
+      letter-spacing:2px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#c1121f;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+    }
+
+    .nav-links a{
+      font-size:0.95rem;
+      color:#d4d4d4;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#ffffff;
+    }
+
+    .btn{
+      padding:14px 28px;
+      background:#c1121f;
+      color:white;
+      border:none;
+      border-radius:4px;
+      font-weight:600;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#ffffff;
+      color:#000;
+    }
+
+    /* HERO */
+
+    .hero{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+      linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)),
+      url('Images/7.jpg') center/cover no-repeat;
+    }
+
+    .hero-content{
+      max-width:700px;
+    }
+
+    .hero h1{
+      font-family:'Oswald',sans-serif;
+      font-size:6rem;
+      line-height:1;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      margin-bottom:25px;
+    }
+
+    .hero h1 span{
+      color:#c1121f;
+    }
+
+    .hero p{
+      color:#b8b8b8;
+      font-size:1.1rem;
+      line-height:1.8;
+      max-width:580px;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .outline-btn{
+      padding:14px 28px;
+      border:1px solid #444;
+      color:#fff;
+      border-radius:4px;
+      transition:0.3s;
+    }
+
+    .outline-btn:hover{
+      border-color:#fff;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-family:'Oswald',sans-serif;
+      font-size:3rem;
+      text-transform:uppercase;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#999;
+      max-width:650px;
+      line-height:1.8;
+    }
+
+    /* ABOUT */
+
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:60px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:10px;
+      filter:grayscale(100%);
+
+    }
+
+    .about-content h3{
+      font-size:2rem;
+      margin-bottom:20px;
+      font-family:'Oswald',sans-serif;
+    }
+
+    .about-content p{
+      color:#b5b5b5;
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    /* SERVICES */
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .service-card{
+      background:#111;
+      padding:40px 30px;
+      border:1px solid rgba(255,255,255,0.05);
+      transition:0.3s;
+    }
+
+    .service-card:hover{
+      border-color:#c1121f;
+      transform:translateY(-5px);
+    }
+
+    .service-card h3{
+      margin-bottom:18px;
+      font-size:1.4rem;
+      font-family:'Oswald',sans-serif;
+    }
+
+    .service-card p{
+      color:#999;
+      line-height:1.8;
+    }
+
+    /* STATS */
+
+    .stats{
+      background:#111;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+      text-align:center;
+    }
+
+    .stat h2{
+      font-size:3rem;
+      color:#c1121f;
+      margin-bottom:10px;
+      font-family:'Oswald',sans-serif;
+    }
+
+    .stat p{
+      color:#b5b5b5;
+      letter-spacing:1px;
+    }
+
+    /* CTA */
+
+    .cta{
+      text-align:center;
+      background:
+      linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)),
+      url('Images/6.jpg') center/cover no-repeat;
+    }
+
+    .cta h2{
+      font-size:4rem;
+      font-family:'Oswald',sans-serif;
+      margin-bottom:20px;
+      text-transform:uppercase;
+    }
+
+    .cta p{
+      color:#c5c5c5;
+      max-width:700px;
+      margin:auto;
+      margin-bottom:40px;
+      line-height:1.9;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px 8%;
+      border-top:1px solid rgba(255,255,255,0.06);
+      text-align:center;
+      color:#777;
+      font-size:0.95rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:4rem;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .cta h2{
+        font-size:2.8rem;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      section{
+        padding:80px 6%;
+      }
+
+      .hero h1{
+        font-size:3rem;
+      }
+
+      .hero p{
+        font-size:1rem;
+      }
+
+      .section-title h2{
+        font-size:2.2rem;
+      }
+
+    }
+
+.gallery-section{
+padding-top:140px;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:50px;
+}
+
+.gallery-item{
+    position:relative;
+    overflow:hidden;
+    height:280px;
+    border-radius:8px;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+
+.gallery-item:hover img{
+  transform:scale(1.05);
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,
+  rgba(0,0,0,.92),
+  rgba(0,0,0,.12));
+  display:flex;
+  align-items:flex-end;
+  padding:22px;
+}
+
+.overlay span{
+  font-family:Oswald,sans-serif;
+  font-size:1rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+
+.athlete-section{
+  padding:110px 0;
+}
+
+.athlete-grid{
+    display:grid;
+    grid-template-columns:450px 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.athlete-image{
+    width:450px;
+    height:600px;
+    overflow:hidden;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.athlete-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+
+@media(max-width:900px){
+
+    .athlete-grid{
+        grid-template-columns:1fr;
+    }
+
+    .athlete-image{
+        width:100%;
+        max-width:450px;
+        margin:auto;
+    }
+
+}
+
+.athlete-image:hover img{
+  transform:scale(1.05);
+}
+
+.athlete-content h2{
+  font-size:clamp(2.4rem,5vw,4.5rem);
+  line-height:1;
+  margin:18px 0;
+}
+
+.athlete-content p{
+  color:var(--muted);
+  max-width:600px;
+  margin-bottom:32px;
+}
+
+.athlete-stats{
+  display:flex;
+  gap:40px;
+  margin-bottom:34px;
+  flex-wrap:wrap;
+}
+
+.athlete-stats h3{
+  font-size:2.4rem;
+  color:var(--red2);
+  font-family:Oswald,sans-serif;
+}
+
+.athlete-stats span{
+  color:var(--muted);
+  font-size:.85rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+
+
+
+.marquee-section{
+  padding:24px 0;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+  background:#0b0b0b;
+}
+
+.marquee{
+  width:100%;
+  overflow:hidden;
+}
+
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:scroll 22s linear infinite;
+}
+
+.marquee-track span{
+  font-family:Oswald,sans-serif;
+  font-size:3rem;
+  color:rgba(255,255,255,.08);
+  margin-right:80px;
+  letter-spacing:.2em;
+}
+
+@keyframes scroll{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-50%);
+  }
+
+}
+
+
+@media(max-width:600px){
+
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+
+  .marquee-track span{
+    font-size:2rem;
+    margin-right:50px;
+  }
+
+}
+
+.section-head{
+  margin-bottom:60px;
+}
+
+.section-head h2{
+  font-size:clamp(3rem,5vw,5rem);
+  line-height:.95;
+}
+
+.section-head p{
+  font-size:1rem;
+  line-height:1.8;
+  color:#9f9f9f;
+}
+
+.gallery-section{
+  background:
+  radial-gradient(circle at top left,
+  rgba(185,28,28,.12),
+  transparent 30%);
+}
+
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      IRON<span>FORGE</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Programs</a>
+      <a href="#">Results</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <button class="btn">Join Now</button>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <h1>
+          Built Through <span>Discipline</span>
+        </h1>
+
+        <p>
+          Iron Forge is more than a gym. It is a place where people rebuild their mindset, body, confidence, and lifestyle through consistency, structure, and hard work.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#" class="btn">Start Transformation</a>
+
+          <a href="#" class="outline-btn">View Programs</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>About Iron Forge</h2>
+
+        <p>
+          Designed for people who want real transformation. Clean environment. Professional coaching. Focused training. No distractions.
+        </p>
+      </div>
+
+      <div class="about">
+
+        <img src="Images/4.jpg" alt="Gym">
+
+        <div class="about-content">
+
+          <h3>
+            Strength Begins With Structure
+          </h3>
+
+          <p>
+            Every part of Iron Forge is built around discipline and consistency. From strength training to fat loss programs, everything is focused on helping you become physically and mentally stronger.
+          </p>
+
+          <p>
+            Whether you are a beginner or experienced athlete, the environment pushes you to stay focused without pressure or intimidation.
+          </p>
+
+          <button class="btn">
+            Learn More
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>Programs</h2>
+
+        <p>
+          Focused training systems built for real progress and long-term results.
+        </p>
+
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <h3>Strength Training</h3>
+          <p>
+            Build raw power, muscle, and confidence with structured progressive workouts.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Fat Loss</h3>
+          <p>
+            Burn fat through balanced nutrition guidance and disciplined training systems.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Personal Coaching</h3>
+          <p>
+            One-to-one coaching focused on your body goals, routine, and mindset.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Functional Fitness</h3>
+          <p>
+            Improve mobility, endurance, stability, and daily movement performance.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+
+
+<!-- ========================= -->
+<!-- TRANSFORMATION GALLERY -->
+<!-- PLACE THIS BELOW PROGRAMS -->
+<!-- ========================= -->
+
+<section class="gallery-section">
+
+  <div class="container">
+
+    <div class="section-head">
+
+      <div>
+        <div class="eyebrow">Transformation Stories</div>
+
+        <h2>
+          Built Through <span class="accent">Consistency</span>
+        </h2>
+      </div>
+
+      <p>
+        Every transformation begins with discipline, structure, and commitment. Iron Forge creates an environment where progress becomes part of your lifestyle.
+      </p>
+
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <img src="Images/16.jpg" alt="">
+        <div class="overlay">
+          <span>Strength Training</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+      <img src="Images/26.jpg" alt="">
+        <div class="overlay">
+          <span>Discipline</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+      <img src="Images/24.jpg" alt="">
+        <div class="overlay">
+          <span>Endurance</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+         <img src="Images/21.jpg" alt="">
+        <div class="overlay">
+          <span>Focus</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+         <img src="Images/25.jpg" alt="">
+        <div class="overlay">
+          <span>Lifestyle Transformation</span>
+        </div>
+      </div>
+
+
+   <div class="gallery-item">
+         <img src="Images/23.jpg" alt="">
+        <div class="overlay">
+          <span>...</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- FEATURED ATHLETE SECTION -->
+<!-- PLACE THIS BELOW GALLERY -->
+<!-- ========================= -->
+
+<section class="athlete-section">
+
+  <div class="container athlete-grid">
+
+    <div class="athlete-image">
+
+          <img src="Images/27.jpg" alt="">
+
+    </div>
+
+    <div class="athlete-content">
+
+      <div class="eyebrow">
+        Featured Transformation
+      </div>
+
+      <h2>
+        Discipline Changed <span class="accent">Everything</span>
+      </h2>
+
+      <p>
+        Real progress comes from routines repeated daily. Iron Forge helps members stay consistent through focused coaching, structured training, and a calm environment built for growth.
+      </p>
+
+      <div class="athlete-stats">
+
+        <div>
+          <h3>42KG</h3>
+          <span>Weight Lost</span>
+        </div>
+
+        <div>
+          <h3>18 MO</h3>
+          <span>Consistency</span>
+        </div>
+
+        <div>
+          <h3>100%</h3>
+          <span>Mindset Shift</span>
+        </div>
+
+      </div>
+
+      <a href="#plans" class="btn">
+        Start Your Journey
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- MOVING TEXT STRIP -->
+<!-- PLACE ABOVE FOOTER -->
+<!-- ========================= -->
+
+
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="container">
+
+      <div class="stats-grid">
+
+        <div class="stat">
+          <h2>500+</h2>
+          <p>Transformations</p>
+        </div>
+
+        <div class="stat">
+          <h2>10+</h2>
+          <p>Expert Coaches</p>
+        </div>
+
+        <div class="stat">
+          <h2>7</h2>
+          <p>Days Open</p>
+        </div>
+
+        <div class="stat">
+          <h2>5★</h2>
+          <p>Member Experience</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <div class="container">
+
+      <h2>
+        Your Body Reflects Your Discipline
+      </h2>
+
+      <p>
+        Stop waiting for motivation. Build routines. Build strength. Build yourself through consistency and focused effort every single day.
+      </p>
+
+      <button class="btn">
+        Join Iron Forge
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Iron Forge. All Rights Reserved.
+
+  </footer>
+
+</body>
+</html>
